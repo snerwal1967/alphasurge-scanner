@@ -3,13 +3,40 @@ const cors = require('cors');
 const axios = require('axios');
 const path = require('path');
 const fs = require('fs');
+const dns = require('dns');
+
+// Force IPv4 preference for all outbound Upstox API calls
+if (dns.setDefaultResultOrder) {
+  dns.setDefaultResultOrder('ipv4first');
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Explicit Root Route Handler for Cloud Deployments (Render / Replit)
+app.get('/', (req, res) => {
+  const indexPath = path.join(__dirname, 'public', 'index.html');
+  if (fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+  } else {
+    res.status(200).send(`
+      <!DOCTYPE html>
+      <html>
+      <head><title>AlphaSurge F&O Scanner Cloud Engine</title></head>
+      <body style="background:#0f172a; color:#f8fafc; font-family:sans-serif; text-align:center; padding-top:50px;">
+        <h1>🚀 AlphaSurge Cloud Scanner Engine Active!</h1>
+        <p>Scanning 208 NSE F&O Stocks 24/7 in the cloud.</p>
+        <p>Telegram Alerts & Upstox Live Orders Active.</p>
+      </body>
+      </html>
+    `);
+  }
+});
 
 // File paths for persistent storage
 const TELEGRAM_CONFIG_FILE = path.join(__dirname, 'telegram_credentials.json');
@@ -43,6 +70,7 @@ if (fs.existsSync(TELEGRAM_CONFIG_FILE)) {
 // Load Saved Upstox Credentials
 let upstoxConfig = {
   apiKey: process.env.UPSTOX_API_KEY || '',
+  apiSecret: process.env.UPSTOX_API_SECRET || '',
   accessToken: process.env.UPSTOX_ACCESS_TOKEN || '',
   isConnected: false,
   lastUpdated: null,
@@ -177,7 +205,6 @@ function ensureDailyStateReset() {
   }
 }
 
-// Call reset check on server startup
 ensureDailyStateReset();
 
 function saveAlertHistory() {
@@ -252,40 +279,6 @@ async function sendTelegramNotification(text) {
     return false;
   }
 }
-
-// Daily Morning 09:00 AM Token Health Check Reminder
-let lastTokenReminderDate = null;
-function checkMorningTokenHealthReminder() {
-  try {
-    const nowKolkata = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
-    const day = nowKolkata.getDay();
-    if (day === 0 || day === 6) return;
-
-    const todayStr = nowKolkata.toISOString().split('T')[0];
-    const hours = nowKolkata.getHours();
-    const minutes = nowKolkata.getMinutes();
-
-    if (hours === 9 && minutes >= 0 && minutes <= 15 && lastTokenReminderDate !== todayStr) {
-      lastTokenReminderDate = todayStr;
-      
-      const tokenAgeHours = upstoxConfig.lastUpdated ? ((Date.now() - new Date(upstoxConfig.lastUpdated).getTime()) / (1000 * 3600)) : 99;
-
-      if (!upstoxConfig.isConnected || tokenAgeHours > 12) {
-        sendTelegramNotification(`
-🔑 *MORNING UPSTOX LOGIN REMINDER* 🔑
-------------------------------------
-⚡ *Live Automated Equity Trading:* Active
-🛑 *Status:* Today's Upstox Token Needs Morning Refresh!
-💡 *Action Required:* Open Trading Terminal -> Settings (Gear Icon 🔑) -> Click **Login with Upstox** to activate today's live execution token before 09:15 AM IST!
-⏰ *Time:* ${nowKolkata.toLocaleTimeString('en-IN')}
-------------------------------------
-        `.trim());
-      }
-    }
-  } catch (e) {}
-}
-
-setInterval(checkMorningTokenHealthReminder, 60000);
 
 // Format Stock Alert for Telegram (Explicit Equity Shares Highlight)
 function formatTelegramStockAlert(stock) {
@@ -569,7 +562,7 @@ _Execution Mode: EQUITY (CASH / INTRADAY MIS)_
 
       const upstoxRes = await axios.post('https://api.upstox.com/v2/order/place', orderPayload, {
         headers: {
-          'Authorization': `Bearer ${upstoxConfig.accessToken}`,
+          'Authorization': `Bearer ${upstoxConfig.accessToken.trim()}`,
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
@@ -715,7 +708,7 @@ app.post('/api/upstox/manual-order', async (req, res) => {
 
     const upstoxRes = await axios.post('https://api.upstox.com/v2/order/place', orderPayload, {
       headers: {
-        'Authorization': `Bearer ${upstoxConfig.accessToken}`,
+        'Authorization': `Bearer ${upstoxConfig.accessToken.trim()}`,
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
@@ -878,7 +871,7 @@ async function getOrFetchAllQuotes() {
         try {
           const upstoxRes = await axios.get('https://api.upstox.com/v2/market-quote/quotes', {
             headers: {
-              'Authorization': `Bearer ${upstoxConfig.accessToken}`,
+              'Authorization': `Bearer ${upstoxConfig.accessToken.trim()}`,
               'Accept': 'application/json'
             },
             params: { instrument_key: keys },
@@ -988,10 +981,11 @@ app.get('/api/upstox/config', (req, res) => {
 });
 
 app.post('/api/upstox/config', (req, res) => {
-  const { apiKey, accessToken } = req.body;
+  const { apiKey, apiSecret, accessToken } = req.body;
+  if (apiKey) upstoxConfig.apiKey = apiKey.trim();
+  if (apiSecret) upstoxConfig.apiSecret = apiSecret.trim();
   if (accessToken) {
-    upstoxConfig.apiKey = apiKey || upstoxConfig.apiKey;
-    upstoxConfig.accessToken = accessToken;
+    upstoxConfig.accessToken = accessToken.trim();
     upstoxConfig.isConnected = true;
     upstoxConfig.lastUpdated = new Date().toISOString();
     upstoxConfig.lastError = null;
@@ -1004,9 +998,10 @@ app.post('/api/upstox/config', (req, res) => {
 
     return res.json({ success: true, message: 'Upstox API token connected & saved permanently!', upstoxConfig });
   } else {
-    upstoxConfig.isConnected = false;
-    liveQuotesCache.lastFetchTimestamp = 0;
-    return res.json({ success: false, message: 'AccessToken is required.' });
+    try {
+      fs.writeFileSync(UPSTOX_CONFIG_FILE, JSON.stringify(upstoxConfig, null, 2), 'utf8');
+    } catch (e) {}
+    return res.json({ success: true, message: 'Upstox API Key & Secret saved.', upstoxConfig });
   }
 });
 
@@ -1033,7 +1028,7 @@ app.post('/api/upstox/test-order', async (req, res) => {
 
     const upstoxRes = await axios.post('https://api.upstox.com/v2/order/place', testPayload, {
       headers: {
-        'Authorization': `Bearer ${upstoxConfig.accessToken}`,
+        'Authorization': `Bearer ${upstoxConfig.accessToken.trim()}`,
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },

@@ -1,0 +1,160 @@
+{
+  "mode": "LIVE",
+  "tradingSegment": "EQUITY",
+  "totalCapitalINR": 80000,
+  "maxTradesPerDay": 4,
+  "maxRiskPerTradeINR": 1500,
+  "maxDailyLossINR": 4000,
+  "productType": "I",
+  "orderType": "MARKET",
+  "trailingSlEnabled": true,
+  "trailingType": "BREAKEVEN_AND_ATR",
+  "startHourMinutesIST": 570,
+  "minVolMultiplierForAutoTrade": 1.2,
+  "paperCapitalINR": 80000,
+  "tradesExecutedToday": 0,
+  "realizedPnlINR": 0,
+  "activePositions": [],
+  "tradeLog": [
+    {
+      "symbol": "KALYANKJIL",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "12:58:50 pm"
+    },
+    {
+      "symbol": "DLF",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "12:46:50 pm"
+    },
+    {
+      "symbol": "SONACOMS",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "12:18:50 pm"
+    },
+    {
+      "symbol": "TMPV",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "11:57:50 am"
+    },
+    {
+      "symbol": "SOLARINDS",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "11:49:50 am"
+    },
+    {
+      "symbol": "GODREJPROP",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "11:39:03 am"
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "11:31:12 am"
+    },
+    {
+      "symbol": "DELHIVERY",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "10:44:50 am"
+    },
+    {
+      "symbol": "PAGEIND",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "10:18:50 am"
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:51:33 am"
+    },
+    {
+      "symbol": "SIEMENS",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:49:57 am"
+    },
+    {
+      "symbol": "COCHINSHIP",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:49:27 am"
+    },
+    {
+      "symbol": "SUPREMEIND",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:45:15 am"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:43:21 am"
+    },
+    {
+      "symbol": "PGEL",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:39:03 am"
+    },
+    {
+      "symbol": "BHEL",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:30:57 am"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:30:09 am"
+    },
+    {
+      "symbol": "POWERINDIA",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:30:04 am"
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:30:04 am"
+    },
+    {
+      "symbol": "CGPOWER",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:30:04 am"
+    },
+    {
+      "symbol": "GVT&D",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:30:04 am"
+    },
+    {
+      "symbol": "APLAPOLLO",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:30:03 am"
+    },
+    {
+      "symbol": "AMBER",
+      "action": "⚠️ UPSTOX LIVE EQUITY ORDER NOTICE",
+      "message": "Upstox API: Access to this API is blocked due to static IP restrictions. Reason: The configured static IP (223.188.13.17, 223.188.136.235) does not match the request origin IP (106.219.223.2).",
+      "timestamp": "9:30:03 am"
+    }
+  ],
+  "lastUpdated": "2026-08-27T03:39:48.454Z",
+  "isUpstoxConnected": true
+}

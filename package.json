@@ -1,0 +1,21 @@
+{
+  "name": "nse-fno-scanner",
+  "version": "1.0.0",
+  "description": "NSE 206 F&O Stock Scanner Desktop Application powered by Official NSE Feed & Upstox API v2",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "desktop": "electron ."
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "date": "2026-08-27",
+  "alertedSymbols": [
+    "AMBER",
+    "APLAPOLLO",
+    "CGPOWER",
+    "GVT&D",
+    "LICHSGFIN",
+    "POWERINDIA",
+    "ADANIENSOL",
+    "BHEL",
+    "PGEL",
+    "KOTAKBANK",
+    "SUPREMEIND",
+    "COCHINSHIP",
+    "SIEMENS",
+    "ADANIPOWER",
+    "PAGEIND",
+    "DELHIVERY",
+    "ZYDUSLIFE",
+    "GODREJPROP",
+    "SOLARINDS",
+    "TMPV",
+    "SONACOMS",
+    "DLF",
+    "KALYANKJIL"
+  ],
+  "history": [
+    {
+      "symbol": "AMBER",
+      "name": "AMBER ENTERPRISES (I) LTD",
+      "changePct": 2.14,
+      "ltp": 7625.5,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:30:03 am"
+    },
+    {
+      "symbol": "APLAPOLLO",
+      "name": "APL APOLLO TUBES LTD",
+      "changePct": 2.47,
+      "ltp": 2212.3,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:30:03 am"
+    },
+    {
+      "symbol": "CGPOWER",
+      "name": "CG POWER AND IND SOL LTD",
+      "changePct": 3.02,
+      "ltp": 891.2,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:30:04 am"
+    },
+    {
+      "symbol": "GVT&D",
+      "name": "GE VERNOVA T&D INDIA LTD",
+      "changePct": 3.96,
+      "ltp": 4512,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:30:04 am"
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "name": "LIC HOUSING FINANCE LTD",
+      "changePct": 2.36,
+      "ltp": 536.8,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:30:04 am"
+    },
+    {
+      "symbol": "POWERINDIA",
+      "name": "HITACHI ENERGY INDIA LTD",
+      "changePct": 2.31,
+      "ltp": 33890,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:30:04 am"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "name": "ADANI ENERGY SOLUTION LTD",
+      "changePct": 2.04,
+      "ltp": 1602.6,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:30:09 am"
+    },
+    {
+      "symbol": "BHEL",
+      "name": "BHEL",
+      "changePct": 2.01,
+      "ltp": 423.85,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:30:57 am"
+    },
+    {
+      "symbol": "PGEL",
+      "name": "PG ELECTROPLAST LTD",
+      "changePct": 2.15,
+      "ltp": 599.75,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:39:03 am"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "name": "KOTAK MAHINDRA BANK LTD",
+      "changePct": 2.09,
+      "ltp": 425.4,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:43:21 am"
+    },
+    {
+      "symbol": "SUPREMEIND",
+      "name": "SUPREME INDUSTRIES LTD",
+      "changePct": 2.06,
+      "ltp": 3613.1,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:45:15 am"
+    },
+    {
+      "symbol": "COCHINSHIP",
+      "name": "COCHIN SHIPYARD LIMITED",
+      "changePct": 2,
+      "ltp": 1577.9,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:49:27 am"
+    },
+    {
+      "symbol": "SIEMENS",
+      "name": "SIEMENS LTD",
+      "changePct": 2.03,
+      "ltp": 4125.2,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:49:57 am"
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "name": "ADANI POWER LTD",
+      "changePct": 2,
+      "ltp": 211.35,
+      "buildUp": "Long Buildup",
+      "timestamp": "9:51:33 am"
+    },
+    {
+      "symbol": "PAGEIND",
+      "name": "PAGE INDUSTRIES LTD",
+      "changePct": 2.1,
+      "ltp": 35895,
+      "buildUp": "Long Buildup",
+      "timestamp": "10:18:50 am"
+    },
+    {
+      "symbol": "DELHIVERY",
+      "name": "DELHIVERY LIMITED",
+      "changePct": 2.09,
+      "ltp": 458.4,
+      "buildUp": "Long Buildup",
+      "timestamp": "10:44:50 am"
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "name": "ZYDUS LIFESCIENCES LTD",
+      "changePct": 2.08,
+      "ltp": 1173.9,
+      "buildUp": "Long Buildup",
+      "timestamp": "11:31:12 am"
+    },
+    {
+      "symbol": "GODREJPROP",
+      "name": "GODREJ PROPERTIES LTD",
+      "changePct": 2.08,
+      "ltp": 2077.4,
+      "buildUp": "Long Buildup",
+      "timestamp": "11:39:03 am"
+    },
+    {
+      "symbol": "SOLARINDS",
+      "name": "SOLAR INDUSTRIES (I) LTD",
+      "changePct": 2,
+      "ltp": 20499,
+      "buildUp": "Long Buildup",
+      "timestamp": "11:49:50 am"
+    },
+    {
+      "symbol": "TMPV",
+      "name": "TATA MOTORS PASS VEH LTD",
+      "changePct": 2.06,
+      "ltp": 319.55,
+      "buildUp": "Long Buildup",
+      "timestamp": "11:57:50 am"
+    },
+    {
+      "symbol": "SONACOMS",
+      "name": "SONA BLW PRECISION FRGS L",
+      "changePct": 2.01,
+      "ltp": 810.95,
+      "buildUp": "Long Buildup",
+      "timestamp": "12:18:50 pm"
+    },
+    {
+      "symbol": "DLF",
+      "name": "DLF LIMITED",
+      "changePct": 2.04,
+      "ltp": 686.25,
+      "buildUp": "Long Buildup",
+      "timestamp": "12:46:50 pm"
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "name": "KALYAN JEWELLERS IND LTD",
+      "changePct": 2.39,
+      "ltp": 625.2,
+      "buildUp": "Long Buildup",
+      "timestamp": "12:58:50 pm"
+    }
+  ]
+}

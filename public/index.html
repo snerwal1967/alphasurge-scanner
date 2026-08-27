@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSE 206 F&O Stock Scanner | Upstox API >2% AlphaSurge Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Navbar Header -->
+    <header class="navbar">
+      <div class="logo-area">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <h1 class="logo-title">ALPHA<span class="highlight">SURGE</span> F&O SCANNER</h1>
+          <p class="logo-subtitle">NSE 206 Futures & Options Stocks • Upstox API v2 & Official Feed</p>
+        </div>
+      </div>
+
+      <div class="nav-metrics">
+        <div class="market-clock">
+          <span class="status-pulse green"></span>
+          <span id="clock-time">00:00:00 IST</span>
+        </div>
+
+        <div class="connection-badge" id="upstox-badge">
+          <span class="badge-dot green" id="upstox-dot"></span>
+          <span id="upstox-status-text">Official NSE Feed</span>
+        </div>
+
+        <button class="btn btn-outline" id="btn-autotrade-modal" style="border-color: #8b5cf6; color: #8b5cf6;">
+          <span class="icon">🤖</span> Auto-Trade Settings
+        </button>
+
+        <button class="btn btn-outline" id="btn-telegram-modal" style="border-color: #0088cc; color: #0088cc;">
+          <span class="icon">✈️</span> Telegram Alerts
+        </button>
+
+        <button class="btn btn-outline" id="btn-upstox-modal">
+          <span class="icon">🔑</span> Upstox API Setup
+        </button>
+
+        <button class="btn btn-icon" id="btn-audio-toggle" title="Toggle Sound Alerts">
+          <span id="audio-icon">🔔</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top Market Summary Stats (Interactive Clickable Cards) -->
+    <section class="summary-cards">
+      <div class="card stat-card clickable-card" id="card-total-fno" title="Click to view all 208 F&O stocks">
+        <div class="card-icon blue">📊</div>
+        <div class="stat-content">
+          <span class="stat-label">Total F&O Universe</span>
+          <h2 class="stat-value" id="stat-total-fno">208</h2>
+          <span class="stat-sub">Click to show all 208 stocks</span>
+        </div>
+      </div>
+
+      <div class="card stat-card glow-green clickable-card" id="card-gainers" title="Click to view >2% Bullish Gainers">
+        <div class="card-icon green">📈</div>
+        <div class="stat-content">
+          <span class="stat-label">> 2% Bullish Gainers</span>
+          <h2 class="stat-value text-green" id="stat-gainers">0</h2>
+          <span class="stat-sub">Long Buildup Potential</span>
+        </div>
+      </div>
+
+      <div class="card stat-card glow-red clickable-card" id="card-losers" title="Click to view <-2% Bearish Losers">
+        <div class="card-icon red">📉</div>
+        <div class="stat-content">
+          <span class="stat-label"> < -2% Bearish Losers</span>
+          <h2 class="stat-value text-red" id="stat-losers">0</h2>
+          <span class="stat-sub">Short Buildup Potential</span>
+        </div>
+      </div>
+
+      <div class="card stat-card glow-purple clickable-card" id="card-signals" title="Click to filter AlphaSurge Approved Signals">
+        <div class="card-icon purple">🎯</div>
+        <div class="stat-content">
+          <span class="stat-label">AlphaSurge Signals</span>
+          <h2 class="stat-value text-purple" id="stat-signals">0</h2>
+          <span class="stat-sub">Click to filter approved signals</span>
+        </div>
+      </div>
+
+      <div class="card stat-card glow-amber" id="card-top-volume">
+        <div class="card-icon amber">🔥</div>
+        <div class="stat-content">
+          <span class="stat-label">Top Volume Surge</span>
+          <h2 class="stat-value" id="stat-top-volume-val">--</h2>
+          <span class="stat-sub" id="stat-top-vol-sub">Searching...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sector Momentum Heatmap Grid -->
+    <section class="card sector-heatmap-section">
+      <div class="heatmap-header">
+        <div class="heatmap-title-box">
+          <h3>🔥 SECTOR MOMENTUM HEATMAP</h3>
+          <span class="sub-text">Live color-coded sector rotation & performance tracker</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-reset-heatmap" title="Show All Sectors">
+          Reset Sector Filter
+        </button>
+      </div>
+      <div class="heatmap-grid" id="heatmap-grid">
+        <!-- Dynamically rendered sector heatmap cards -->
+      </div>
+    </section>
+
+    <!-- Ticker Tape -->
+    <div class="ticker-tape-container">
+      <div class="ticker-label">LIVE MOVERS</div>
+      <div class="ticker-wrap">
+        <div class="ticker-move" id="ticker-content">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Scanner Control Bar -->
+    <section class="controls-card card">
+      <div class="controls-grid">
+        <!-- Min % Move Slider -->
+        <div class="control-group">
+          <label for="filter-pct">Daily Move Threshold: <strong id="lbl-pct-val" class="highlight">≥ 2.0%</strong></label>
+          <div class="slider-wrapper">
+            <input type="range" id="filter-pct" min="0.0" max="5.0" step="0.1" value="2.0">
+            <div class="preset-pills">
+              <button class="pill" data-pct="0.0">All (0%)</button>
+              <button class="pill" data-pct="1.5">1.5%</button>
+              <button class="pill active" data-pct="2.0">2.0%</button>
+              <button class="pill" data-pct="3.0">3.0%</button>
+              <button class="pill" data-pct="5.0">5.0%</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direction Selector -->
+        <div class="control-group">
+          <label>Market Direction</label>
+          <div class="pill-group">
+            <button class="btn-pill active" data-direction="ALL">All Stocks</button>
+            <button class="btn-pill green" data-direction="BULLISH">🚀 Bullish (>2%)</button>
+            <button class="btn-pill red" data-direction="BEARISH">🔻 Bearish (<-2%)</button>
+          </div>
+        </div>
+
+        <!-- Sector Selector -->
+        <div class="control-group">
+          <label for="filter-sector">Sector Filter</label>
+          <select id="filter-sector" class="custom-select">
+            <option value="ALL">All Sectors (12 Categories)</option>
+            <option value="Banking & Financials">Banking & Financials</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Automobile">Automobile</option>
+            <option value="Metals & Mining">Metals & Mining</option>
+            <option value="Oil & Gas">Oil & Gas</option>
+            <option value="Pharma & Healthcare">Pharma & Healthcare</option>
+            <option value="FMCG">FMCG</option>
+            <option value="Power & Energy">Power & Energy</option>
+            <option value="Capital Goods">Capital Goods</option>
+            <option value="Cement & Construction">Cement & Construction</option>
+            <option value="Chemicals">Chemicals</option>
+            <option value="Telecom & Media">Telecom & Media</option>
+            <option value="Real Estate">Real Estate</option>
+            <option value="Services">Services</option>
+          </select>
+        </div>
+
+        <!-- Volume Multiplier & Strategy Toggle -->
+        <div class="control-group">
+          <label for="filter-volume">Volume Surge Threshold</label>
+          <select id="filter-volume" class="custom-select">
+            <option value="1.0" selected>Any Volume (≥ 1.0x)</option>
+            <option value="1.2">Volume Surge (≥ 1.2x)</option>
+            <option value="1.5">High Volume (≥ 1.5x)</option>
+            <option value="2.0">Institutional Spike (≥ 2.0x)</option>
+          </select>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="control-group search-group">
+          <label for="search-symbol">Search Stock</label>
+          <input type="text" id="search-symbol" placeholder="e.g. RELIANCE, INFY, LICI..." class="custom-input">
+        </div>
+      </div>
+
+      <div class="controls-actions">
+        <div class="toggle-group">
+          <label class="switch">
+            <input type="checkbox" id="toggle-strategy-only">
+            <span class="slider round"></span>
+          </label>
+          <span class="toggle-label" style="font-weight: 600; color: var(--purple);">Show AlphaSurge Approved Signals Only</span>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="btn-run-scan">
+            <span class="icon">🔄</span> Scan Now
+          </button>
+          <button class="btn btn-secondary" id="btn-export-csv">
+            <span class="icon">📥</span> Export CSV
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Results Grid -->
+    <main class="results-section">
+      <div class="table-header-meta">
+        <h3>SCREENED F&O OPPORTUNITIES (<span id="count-results">0</span> / 208)</h3>
+        <div class="meta-right">
+          <span id="last-refreshed">Last updated: Just now</span>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="scanner-table" id="scanner-table">
+          <thead>
+            <tr>
+              <th data-sort="symbol">Stock & Sector ⇳</th>
+              <th data-sort="ltp">LTP (₹) ⇳</th>
+              <th data-sort="changePct" class="sorted desc">24h Move (%) ⇳</th>
+              <th data-sort="buildUp">Derivatives Build-Up ⇳</th>
+              <th data-sort="volMultiplier">Volume Surge ⇳</th>
+              <th data-sort="rsi14">RSI (14) ⇳</th>
+              <th>EMA Trend</th>
+              <th>Recommended Entry</th>
+              <th>Initial SL / Trailed SL</th>
+              <th>Target 1 / T2</th>
+              <th>F&O Option Contract</th>
+              <th>Analysis & Trade</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Dynamic Stock Rows -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Auto-Trading Active Positions & Log Section -->
+    <section class="card autotrade-panel-section" style="margin-top: 1rem;">
+      <div class="heatmap-header">
+        <div class="heatmap-title-box">
+          <h3>🤖 AUTOMATED TRADING & TRAILING SL ENGINE</h3>
+          <span class="sub-text" id="autotrade-status-desc">Mode: Paper Trading Simulation (Break-Even Trailing SL Active)</span>
+        </div>
+        <div class="action-buttons">
+          <button class="btn btn-secondary btn-sm" id="btn-reset-paper-log">Reset Paper Log</button>
+          <button class="btn btn-primary btn-sm" id="btn-squareoff-all" style="background: linear-gradient(135deg, #ef4444, #dc2626);">🚨 Square Off All</button>
+        </div>
+      </div>
+
+      <div class="autotrade-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <div class="mini-stat" style="background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.25);">
+          <span class="lbl">Auto-Trade Mode</span>
+          <span class="val text-purple" id="at-mode-val">PAPER SIMULATION</span>
+        </div>
+        <div class="mini-stat" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25);">
+          <span class="lbl">Trades Executed Today</span>
+          <span class="val text-green" id="at-executed-val">0 / 5 Trades</span>
+        </div>
+        <div class="mini-stat" style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25);">
+          <span class="lbl">Active Open Positions</span>
+          <span class="val" id="at-positions-count">0 Positions</span>
+        </div>
+        <div class="mini-stat" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25);">
+          <span class="lbl">Trailing SL System</span>
+          <span class="val text-amber" id="at-trailing-val">🛡️ Break-Even @ T1</span>
+        </div>
+      </div>
+
+      <div class="table-responsive" style="margin-top: 1rem;">
+        <table class="scanner-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Symbol & Option</th>
+              <th>Type</th>
+              <th>Entry Price</th>
+              <th>Trailed Stop Loss</th>
+              <th>Target 1</th>
+              <th>Status</th>
+              <th>Execution Mode</th>
+            </tr>
+          </thead>
+          <tbody id="autotrade-log-body">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                🤖 No automated trades executed yet today. Scanner will execute when strategy signals trigger.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Stock Detail & Technical Chart Modal -->
+  <div class="modal-overlay" id="modal-chart-overlay">
+    <div class="modal-content glass-panel modal-lg">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2 id="modal-stock-title">RELIANCE (Reliance Industries Ltd)</h2>
+          <span class="badge" id="modal-stock-sector">Oil & Gas</span>
+        </div>
+        <button class="btn-close" id="btn-close-chart">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-stats-grid">
+          <div class="mini-stat">
+            <span class="lbl">LTP</span>
+            <span class="val" id="m-ltp">₹ 2,950.00</span>
+          </div>
+          <div class="mini-stat">
+            <span class="lbl">24h Change</span>
+            <span class="val text-green" id="m-change">+ 2.85%</span>
+          </div>
+          <div class="mini-stat">
+            <span class="lbl">RSI (14)</span>
+            <span class="val" id="m-rsi">62.4</span>
+          </div>
+          <div class="mini-stat">
+            <span class="lbl">ATR (14)</span>
+            <span class="val" id="m-atr">35.20</span>
+          </div>
+          <div class="mini-stat">
+            <span class="lbl">F&O Lot Size</span>
+            <span class="val" id="m-lot">250 Shares</span>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-header">
+            <h4>TECHNICAL PRICE CHART (30 Daily Candles + 20/50 EMA)</h4>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-color ema20"></span> 20 EMA</span>
+              <span class="legend-item"><span class="legend-color ema50"></span> 50 EMA</span>
+            </div>
+          </div>
+          <canvas id="stockCandleChart" height="260"></canvas>
+        </div>
+
+        <div class="trade-plan-section">
+          <h3>⚡ ALPHASURGE TRADE EXECUTION PLAN</h3>
+          <div class="plan-cards">
+            <div class="plan-card entry-card">
+              <span class="plan-lbl">Target Entry Zone</span>
+              <span class="plan-val" id="m-entry">₹ 2,950.00</span>
+              <span class="plan-sub">Breakout Trigger</span>
+            </div>
+            <div class="plan-card sl-card">
+              <span class="plan-lbl">Initial SL / Trailed SL</span>
+              <span class="plan-val text-red" id="m-sl">₹ 2,897.20</span>
+              <span class="plan-sub" id="m-sl-pts">Risk: ₹ 52.80</span>
+            </div>
+            <div class="plan-card target-card">
+              <span class="plan-lbl">Target 1 (1:1.5 R:R)</span>
+              <span class="plan-val text-green" id="m-t1">₹ 3,029.20</span>
+              <span class="plan-sub" id="m-t2">Target 2: ₹ 3,082.00</span>
+            </div>
+            <div class="plan-card option-card">
+              <span class="plan-lbl">Option Strike Suggestion</span>
+              <span class="plan-val text-purple" id="m-option">RELIANCE 2950 CE</span>
+              <span class="plan-sub">Monthly Expiry ATM Call</span>
+            </div>
+          </div>
+
+          <!-- Position Calculator -->
+          <div class="calc-box">
+            <h4>🧮 F&O POSITION SIZING & RISK CALCULATOR</h4>
+            <div class="calc-inputs">
+              <div class="calc-field">
+                <label>Account Capital (₹)</label>
+                <input type="number" id="calc-capital" value="500000" step="50000">
+              </div>
+              <div class="calc-field">
+                <label>Risk Per Trade (%)</label>
+                <input type="number" id="calc-risk-pct" value="2.0" step="0.5">
+              </div>
+              <div class="calc-result">
+                <span class="lbl">Max Risk Amount: <strong id="calc-max-risk">₹ 10,000</strong></span>
+                <span class="lbl">Recommended Lots: <strong id="calc-lots" class="highlight">1 Lot (250 Qty)</strong></span>
+                <span class="lbl">Approx. Capital at Risk: <strong id="calc-risk-total">₹ 13,200</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-Trading Engine Config Modal -->
+  <div class="modal-overlay" id="modal-autotrade-overlay">
+    <div class="modal-content glass-panel modal-md">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2>🤖 AUTOMATED TRADING & TRAILING SL CONFIGURATION</h2>
+          <p class="sub">Set execution mode, risk limits, and automated trailing stop loss parameters</p>
+        </div>
+        <button class="btn-close" id="btn-close-autotrade">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="autotrade-form">
+          <div class="form-group">
+            <label for="at-mode">Execution Mode <span class="required">*</span></label>
+            <select id="at-mode" class="custom-select">
+              <option value="PAPER" selected>🧪 Paper Trading Simulation (Risk-Free Testing)</option>
+              <option value="LIVE">⚡ Live Upstox Auto-Trading (Real Order Execution)</option>
+              <option value="OFF">🔴 OFF (Manual Scanner & Alerts Only)</option>
+            </select>
+          </div>
+
+          <!-- Trailing Stop Loss Configuration -->
+          <div class="form-group" style="background: rgba(139, 92, 246, 0.06); padding: 1rem; border-radius: 8px; border: 1px solid rgba(139, 92, 246, 0.2);">
+            <div class="toggle-group">
+              <label class="switch">
+                <input type="checkbox" id="at-trailing-enable" checked>
+                <span class="slider round"></span>
+              </label>
+              <span class="toggle-label" style="font-weight: 700; color: #8b5cf6;">Enable Trailing Stop Loss (TSL)</span>
+            </div>
+
+            <div style="margin-top: 0.8rem;">
+              <label for="at-trailing-type" style="font-size: 0.85rem;">Trailing SL Logic</label>
+              <select id="at-trailing-type" class="custom-select">
+                <option value="BREAKEVEN_AND_ATR" selected>🎯 Move to Break-Even at T1 + Trail by ATR Step</option>
+                <option value="BREAKEVEN_ONLY">🛡️ Move to Break-Even at Target 1 (Risk-Free Only)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="at-max-trades">Max Auto-Trades Per Day</label>
+            <input type="number" id="at-max-trades" value="5" min="1" max="20" class="custom-input">
+          </div>
+
+          <div class="form-group">
+            <label for="at-max-loss">Daily Drawdown Circuit Breaker Limit (₹)</label>
+            <input type="number" id="at-max-loss" value="15000" step="1000" class="custom-input">
+            <small class="form-help">Auto-pauses trading if daily loss reaches this limit.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="at-product">Product Type</label>
+            <select id="at-product" class="custom-select">
+              <option value="MIS" selected>MIS (Intraday Square-Off)</option>
+              <option value="MARGIN">MARGIN (Carryforward)</option>
+            </select>
+          </div>
+
+          <div class="upstox-status-box" style="margin-top: 1rem; border-color: rgba(139, 92, 246, 0.4); background: rgba(139, 92, 246, 0.08);">
+            <span class="icon">🛡️</span>
+            <div>
+              <strong>Trailing Stop Loss Protection:</strong>
+              <p>When price reaches Target 1 (+1.2% move), SL automatically trails to Entry Price so the trade becomes 100% risk-free!</p>
+            </div>
+          </div>
+
+          <div class="modal-actions" style="margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary" id="btn-save-autotrade" style="background: linear-gradient(135deg, #8b5cf6, #a855f7);">
+              <span class="icon">💾</span> Save & Activate Engine
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telegram Bot Alert Setup Modal -->
+  <div class="modal-overlay" id="modal-telegram-overlay">
+    <div class="modal-content glass-panel modal-md">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2>✈️ TELEGRAM BOT ALERTS SETUP</h2>
+          <p class="sub">Receive instant stock breakout notifications directly on Telegram!</p>
+        </div>
+        <button class="btn-close" id="btn-close-telegram">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="telegram-form">
+          <div class="form-group">
+            <label for="tg-bot-token">Telegram Bot Token <span class="required">*</span></label>
+            <input type="text" id="tg-bot-token" placeholder="e.g. 123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ" class="custom-input">
+            <small class="form-help">Generated via <strong>@BotFather</strong> on Telegram.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="tg-chat-id">Your Personal Chat ID (Numeric) <span class="required">*</span></label>
+            <input type="text" id="tg-chat-id" placeholder="e.g. 123456789 or -100123456789" class="custom-input">
+            <small class="form-help">
+              💡 <strong>How to find your Chat ID:</strong> Open Telegram, search for <strong>@userinfobot</strong>, click Start, and copy your numeric <strong>Id</strong> (e.g. 987654321).
+            </small>
+          </div>
+
+          <div class="toggle-group" style="margin-top: 0.5rem;">
+            <label class="switch">
+              <input type="checkbox" id="tg-enable-alerts" checked>
+              <span class="slider round"></span>
+            </label>
+            <span class="toggle-label" style="font-weight: 600;">Enable Automatic Telegram Breakout Alerts</span>
+          </div>
+
+          <div class="upstox-status-box" style="margin-top: 1rem; border-color: rgba(0, 136, 204, 0.4); background: rgba(0, 136, 204, 0.08);">
+            <span class="icon">✈️</span>
+            <div>
+              <strong>Instant Telegram Delivery:</strong>
+              <p>Whenever an F&O stock moves > 2.0%, the bot posts Entry Level, Stop Loss, Target 1/2/3, and Option Contract details straight to your Telegram!</p>
+            </div>
+          </div>
+
+          <div class="modal-actions" style="margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary" id="btn-save-telegram" style="background: linear-gradient(135deg, #0088cc, #00bfff);">
+              <span class="icon">💾</span> Save & Enable Alerts
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-test-telegram">
+              <span class="icon">🧪</span> Send Test Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upstox API Credentials Modal -->
+  <div class="modal-overlay" id="modal-upstox-overlay">
+    <div class="modal-content glass-panel modal-md">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <h2>CONNECT UPSTOX API v2</h2>
+          <p class="sub">Stream live market quotes directly from your Upstox Developer Account</p>
+        </div>
+        <button class="btn-close" id="btn-close-upstox">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="upstox-form">
+          <div class="form-group">
+            <label for="upstox-api-key">Upstox API Key (Optional)</label>
+            <input type="text" id="upstox-api-key" placeholder="Enter Upstox API Key" class="custom-input">
+          </div>
+
+          <div class="form-group">
+            <label for="upstox-token">Upstox Access Token <span class="required">*</span></label>
+            <textarea id="upstox-token" placeholder="Paste your Upstox API Access Token here..." class="custom-textarea" rows="4"></textarea>
+            <small class="form-help">Generate Access Token via Upstox Developer Console (OAuth2 flow).</small>
+          </div>
+
+          <div class="upstox-status-box" id="upstox-status-box">
+            <span class="icon">ℹ️</span>
+            <div>
+              <strong>Current Status:</strong> <span id="modal-upstox-status">Official NSE Exchange Feed Active</span>
+              <p>Even without an active Upstox key, direct official NSE exchange live feeds scan all 206 F&O stocks with zero delay!</p>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary" id="btn-save-upstox">
+              <span class="icon">⚡</span> Save & Connect Upstox
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-test-sim">
+              Use Official NSE Feed Mode
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sound Audio Alert -->
+  <audio id="audio-alert" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
